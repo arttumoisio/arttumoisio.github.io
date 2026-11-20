@@ -14,10 +14,77 @@
       header {
         background-color: #222;
         color: #fff;
-        padding: 2rem;
+        padding: 0 1rem 2rem;
         text-align: center;
       }
+      .hero-banner {
+        display: block;
+        width: 100%;
+        max-width: 1200px;
+        height: auto;
+        margin: 0 auto 1.5rem;
+      }
+      .with-banner::after,
+      main::after {
+        content: "";
+        display: block;
+        clear: both;
+      }
+      .side-banner {
+        width: 40%;
+        height: auto;
+        border-radius: 8px;
+      }
+      .side-banner.right {
+        float: right;
+        margin: 0 0 1rem 1.5rem;
+      }
+      .side-banner.left {
+        float: left;
+        margin: 0 1.5rem 1rem 0;
+      }
+      @media (max-width: 600px) {
+        .side-banner.right,
+        .side-banner.left {
+          float: none;
+          display: block;
+          width: 80%;
+          margin: 0 auto 1rem;
+        }
+      }
+      .side-strip {
+        display: none;
+      }
+      @media (min-width: 1280px) {
+        html {
+          overflow-x: clip;
+        }
+        .side-banner {
+          display: none;
+        }
+        .side-strip {
+          display: flex;
+          flex-direction: column;
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          width: calc((100vw - 800px) / 2 - 1.5rem);
+          overflow: hidden;
+        }
+        .side-strip.left {
+          right: calc(100% + 1.5rem);
+        }
+        .side-strip.right {
+          left: calc(100% + 1.5rem);
+        }
+        .side-strip img {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+      }
       main {
+        position: relative;
         max-width: 800px;
         margin: 2rem auto;
         padding: 1rem;
@@ -34,8 +101,7 @@
         border-top: 2px solid #ccc;
       }
       .cta {
-        display: block;
-        width: fit-content;
+        display: table;
         margin: 2rem auto;
         padding: 1rem 2rem;
         background-color: #007bff;
@@ -70,12 +136,21 @@
   </head>
   <body>
     <header>
+      <img
+        class="hero-banner"
+        src="public/banner-landscape.jpg"
+        width="1536"
+        height="1024"
+        alt="Savonlinna Round Table RT-37 Euromeeting 2027 – Olavinlinna castle by the lake"
+      />
       <h1>37-Euromeeting 2027</h1>
       <p>May 28-31</p>
       <p>Savonlinna, Finland</p>
     </header>
 
     <main>
+      <div class="side-strip left" aria-hidden="true"></div>
+      <div class="side-strip right" aria-hidden="true"></div>
       <section>
         <h1>Welcome to Savonlinna</h1>
         <div style="max-width: 900px; margin: auto">
@@ -112,7 +187,15 @@
       </section>
       <hr />
 
-      <section>
+      <section class="with-banner">
+        <img
+          class="side-banner right"
+          src="public/banner-portrait-friends.jpg"
+          width="768"
+          height="1152"
+          loading="lazy"
+          alt="Friends, Nature, Good Times – a steamboat on the lake in Savonlinna"
+        />
         <h2>Program Highlights</h2>
 
         <h3>Friday, May 28</h3>
@@ -197,6 +280,14 @@
       </section>
       <hr />
       <section>
+        <img
+          class="side-banner left"
+          src="public/banner-portrait-logo.jpg"
+          width="768"
+          height="1152"
+          loading="lazy"
+          alt="Savonlinna Round Table RT-37 Euromeeting 2027 – People. Friendship. A Better Tomorrow."
+        />
         <h2>Join Us!</h2>
         <p>
           Be part of one of the most memorable events of 2027-connect, explore,
@@ -242,5 +333,23 @@
     <footer>
       <p>&copy; RT37 Savonlinna</p>
     </footer>
+    <script>
+      // Fill the desktop side strips with alternating portrait banners
+      const banners = [
+        "public/banner-portrait-friends.jpg",
+        "public/banner-portrait-logo.jpg",
+      ];
+      document.querySelectorAll(".side-strip").forEach((strip, side) => {
+        for (let i = 0; i < 16; i++) {
+          const img = document.createElement("img");
+          img.src = banners[(i + side) % banners.length];
+          img.width = 768;
+          img.height = 1152;
+          img.alt = "";
+          img.loading = "lazy";
+          strip.appendChild(img);
+        }
+      });
+    </script>
   </body>
 </html>

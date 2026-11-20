@@ -1,0 +1,5 @@
+yläbanneri ok
+    teksti pois siitä alta
+    päivämäärä näkyville
+
+sivubannerit tietokoneversioon sivuille
