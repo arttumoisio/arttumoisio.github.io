@@ -5,17 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>37 Euromeeting Savonlinna</title>
     <style>
+      :root {
+        --navy: #0f2a5c;
+        --blue: #1f6fd1;
+        --sky: #e6f0fb;
+        --gold: #f5c518;
+        --gold-dark: #e0ad00;
+        --text: #1d2b45;
+        --paper-top: #f6faff;
+        --paper-bottom: #fdf8e8;
+      }
       body {
         font-family: Arial, sans-serif;
         margin: 0;
-        background-color: #f5f5f5;
-        color: #333;
+        background-color: var(--sky);
+        color: var(--text);
       }
       header {
-        background-color: #222;
+        background-color: var(--navy);
+        border-bottom: 4px solid var(--gold);
         color: #fff;
         padding: 0 1rem 2rem;
         text-align: center;
+      }
+      header h1 {
+        color: #fff;
+      }
+      header p {
+        color: var(--gold);
       }
       .hero-banner {
         display: block;
@@ -88,35 +105,42 @@
         max-width: 800px;
         margin: 2rem auto;
         padding: 1rem;
-        background: #fff;
+        background: linear-gradient(180deg, var(--paper-top), var(--paper-bottom));
+        border-top: 4px solid var(--blue);
         border-radius: 8px;
+        box-shadow: 0 2px 12px rgba(15, 42, 92, 0.08);
       }
       h1,
       h2 {
         margin-top: 0;
+        color: var(--navy);
+      }
+      h3 {
+        color: var(--blue);
       }
       hr {
         margin: 2rem 0;
         border: none;
-        border-top: 2px solid #ccc;
+        border-top: 2px solid var(--gold);
       }
       .cta {
         display: table;
         margin: 2rem auto;
         padding: 1rem 2rem;
-        background-color: #007bff;
-        color: #fff;
+        background-color: var(--gold);
+        color: var(--navy);
+        font-weight: bold;
         text-decoration: none;
         border-radius: 6px;
         font-size: 1.2rem;
       }
       .cta:hover {
-        background-color: #0056b3;
+        background-color: var(--gold-dark);
       }
       footer {
         text-align: center;
         padding: 1rem;
-        color: #777;
+        color: #5a6b85;
       }
       ol ul {
         margin-top: 0.2rem;
