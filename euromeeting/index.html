@@ -8,7 +8,10 @@
       name="description"
       content="37-Euromeeting 2027 in Savonlinna, Finland, May 28–31, 2027. Lakes, nature and friendship in the heart of the Finnish lake district."
     />
-    <meta property="og:title" content="37-Euromeeting 2027 – Savonlinna, Finland" />
+    <meta
+      property="og:title"
+      content="37-Euromeeting 2027 – Savonlinna, Finland"
+    />
     <meta
       property="og:description"
       content="Join us in Savonlinna, Finland, May 28–31, 2027. Lakes, nature and friendship in the heart of the Finnish lake district."
@@ -51,7 +54,7 @@
         background-color: var(--navy);
         border-bottom: 4px solid var(--gold);
         color: #fff;
-        padding: 0 1rem 2rem;
+        padding: 0 0 1rem;
         text-align: center;
       }
       header h1 {
@@ -69,7 +72,7 @@
       }
       .with-banner::after,
       main::after {
-        content: "";
+        content: '';
         display: block;
         clear: both;
       }
@@ -129,9 +132,13 @@
       main {
         position: relative;
         max-width: 800px;
-        margin: 2rem auto;
+        margin: 1rem auto;
         padding: 1rem;
-        background: linear-gradient(180deg, var(--paper-top), var(--paper-bottom));
+        background: linear-gradient(
+          180deg,
+          var(--paper-top),
+          var(--paper-bottom)
+        );
         border-top: 4px solid var(--blue);
         border-radius: 8px;
         box-shadow: 0 2px 12px rgba(15, 42, 92, 0.08);
@@ -300,7 +307,7 @@
         white-space: nowrap;
       }
       .iban {
-        font-family: "Courier New", monospace;
+        font-family: 'Courier New', monospace;
         font-weight: bold;
         color: var(--navy);
         margin-right: 0.5rem;
@@ -329,8 +336,9 @@
         height="1024"
         alt="Savonlinna Round Table RT-37 Euromeeting 2027 – Olavinlinna castle by the lake"
       />
-      <h1>37-Euromeeting 2027</h1>
-      <p>May 28–31, 2027 · Savonlinna, Finland</p>
+      <!-- <h1>37-Euromeeting 2027</h1> -->
+      <h1>May 28–31, 2027</h1>
+      <!-- <p>May 28–31, 2027 · Savonlinna, Finland</p> -->
       <a
         class="cta"
         href="https://forms.gle/rUNc4LbPG7ugxM1L9"
@@ -453,7 +461,9 @@
             <ul>
               <li>Fly directly to Savonlinna Airport</li>
               <li>Transfer to the venue provided</li>
-              <li>You book your ticket <i>(we're happy to help if needed)</i></li>
+              <li>
+                You book your ticket <i>(we're happy to help if needed)</i>
+              </li>
             </ul>
           </li>
           <li>
@@ -474,7 +484,9 @@
                 From Helsinki Airport to Savonlinna city center (~2 transfers on
                 a basic train trip)
               </li>
-              <li>You book your ticket <i>(we're happy to help if needed)</i></li>
+              <li>
+                You book your ticket <i>(we're happy to help if needed)</i>
+              </li>
             </ul>
           </li>
         </ol>
@@ -520,8 +532,8 @@
         />
         <h2>Join Us!</h2>
         <p>
-          Be part of one of the most memorable events of 2027 – connect, explore,
-          and celebrate in stunning Savonlinna.
+          Be part of one of the most memorable events of 2027 – connect,
+          explore, and celebrate in stunning Savonlinna.
         </p>
         <p>
           <strong>
@@ -570,30 +582,30 @@
     <script>
       // Fill the desktop side strips with alternating portrait banners
       const banners = [
-        "public/banner-portrait-friends.jpg",
-        "public/banner-portrait-logo.jpg",
+        'public/banner-portrait-friends.jpg',
+        'public/banner-portrait-logo.jpg',
       ];
-      document.querySelectorAll(".side-strip").forEach((strip, side) => {
+      document.querySelectorAll('.side-strip').forEach((strip, side) => {
         for (let i = 0; i < 16; i++) {
-          const img = document.createElement("img");
+          const img = document.createElement('img');
           img.src = banners[(i + side) % banners.length];
           img.width = 768;
           img.height = 1152;
-          img.alt = "";
-          img.loading = "lazy";
+          img.alt = '';
+          img.loading = 'lazy';
           strip.appendChild(img);
         }
       });
-      const copyBtn = document.querySelector(".copy-btn");
-      copyBtn.addEventListener("click", () => {
-        const iban = document.querySelector(".iban").textContent;
+      const copyBtn = document.querySelector('.copy-btn');
+      copyBtn.addEventListener('click', () => {
+        const iban = document.querySelector('.iban').textContent;
         Promise.resolve()
-          .then(() => navigator.clipboard.writeText(iban.replace(/\s/g, "")))
+          .then(() => navigator.clipboard.writeText(iban.replace(/\s/g, '')))
           .then(
-            () => (copyBtn.textContent = "Copied!"),
-            () => (copyBtn.textContent = "Copy failed")
+            () => (copyBtn.textContent = 'Copied!'),
+            () => (copyBtn.textContent = 'Copy failed'),
           );
-        setTimeout(() => (copyBtn.textContent = "Copy"), 2000);
+        setTimeout(() => (copyBtn.textContent = 'Copy'), 2000);
       });
     </script>
   </body>
