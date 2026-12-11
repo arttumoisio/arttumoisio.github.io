@@ -4,6 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>37 Euromeeting Savonlinna</title>
+    <meta
+      name="description"
+      content="37-Euromeeting 2027 in Savonlinna, Finland, May 28–31, 2027. Lakes, nature and friendship in the heart of the Finnish lake district."
+    />
+    <meta property="og:title" content="37-Euromeeting 2027 – Savonlinna, Finland" />
+    <meta
+      property="og:description"
+      content="Join us in Savonlinna, Finland, May 28–31, 2027. Lakes, nature and friendship in the heart of the Finnish lake district."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://rt37.fi/euromeeting/public/banner-landscape.jpg"
+    />
+    <meta property="og:url" content="https://rt37.fi/euromeeting/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f2a5c'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='32' font-weight='bold' fill='%23f5c518' text-anchor='middle'%3E37%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap"
+    />
     <style>
       :root {
         --navy: #0f2a5c;
@@ -118,6 +144,12 @@
       h3 {
         color: var(--blue);
       }
+      h1,
+      h2,
+      h3,
+      .cta {
+        font-family: Montserrat, Arial, sans-serif;
+      }
       hr {
         margin: 2rem 0;
         border: none;
@@ -129,13 +161,20 @@
         padding: 1rem 2rem;
         background-color: var(--gold);
         color: var(--navy);
-        font-weight: bold;
+        font-weight: 700;
         text-decoration: none;
         border-radius: 6px;
         font-size: 1.2rem;
       }
       .cta:hover {
         background-color: var(--gold-dark);
+      }
+      header .cta {
+        margin: 1rem auto 0;
+      }
+      .video-wrap {
+        max-width: 900px;
+        margin: auto;
       }
       footer {
         text-align: center;
@@ -150,11 +189,134 @@
           padding-top: 0.1rem;
         }
       }
+      .days,
+      .tiers {
+        display: grid;
+        gap: 1rem;
+      }
+      .days {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      }
+      .tiers {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+        margin-top: 1rem;
+      }
+      .day,
+      .tier {
+        background: #fff;
+        border: 1px solid rgba(15, 42, 92, 0.12);
+        border-radius: 8px;
+        box-shadow: 0 1px 6px rgba(15, 42, 92, 0.06);
+      }
+      .day {
+        border-top: 3px solid var(--gold);
+        padding: 1rem 1.25rem;
+      }
+      .day h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.05rem;
+      }
+      .day ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+      .day li {
+        padding: 0.15rem 0;
+      }
+      .tier {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+        border-top: 3px solid var(--blue);
+      }
+      .tier h3 {
+        margin: 0;
+        font-size: 1rem;
+        color: var(--navy);
+      }
+      .tier .price {
+        margin: 0.5rem 0;
+        font-family: Montserrat, Arial, sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--navy);
+      }
       .pricing {
-        padding-left: 1em;
+        margin: 0;
+        font-size: 0.95rem;
+      }
+      .tier-label,
+      .tier-note {
+        display: inline-block;
+        margin-bottom: 0.5rem;
+        padding: 0.15rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+      .tier.closed {
+        opacity: 0.65;
+        background: #f3f5f9;
+        border-top-color: #8a97ab;
+      }
+      .tier.closed .price {
+        text-decoration: line-through;
+      }
+      .tier-label {
+        background: #dde3ec;
+        color: var(--text);
+      }
+      .tier.current {
+        border: 2px solid var(--gold);
+        border-top-width: 3px;
+        box-shadow: 0 4px 14px rgba(224, 173, 0, 0.25);
+      }
+      .tier-note {
+        background: var(--gold);
+        color: var(--navy);
+      }
+      .payment-box {
+        display: flow-root;
+        margin-top: 1rem;
+        padding: 1rem 1.25rem;
+        background: #fff;
+        border: 1px solid rgba(15, 42, 92, 0.12);
+        border-left: 4px solid var(--blue);
+        border-radius: 8px;
+      }
+      .payment-box h3 {
+        margin-top: 0;
+      }
+      .payment {
+        border-collapse: collapse;
       }
       .payment td {
-        padding-right: 2em;
+        padding: 0.3rem 1em 0.3rem 0;
+        vertical-align: top;
+      }
+      .payment td:first-child {
+        color: #5a6b85;
+        white-space: nowrap;
+      }
+      .iban {
+        font-family: "Courier New", monospace;
+        font-weight: bold;
+        color: var(--navy);
+        margin-right: 0.5rem;
+      }
+      .copy-btn {
+        padding: 0.15rem 0.6rem;
+        font: inherit;
+        font-size: 0.8rem;
+        color: var(--navy);
+        background: var(--sky);
+        border: 1px solid var(--navy);
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .copy-btn:hover {
+        background: var(--gold);
       }
     </style>
   </head>
@@ -168,17 +330,32 @@
         alt="Savonlinna Round Table RT-37 Euromeeting 2027 – Olavinlinna castle by the lake"
       />
       <h1>37-Euromeeting 2027</h1>
-      <p>May 28-31</p>
-      <p>Savonlinna, Finland</p>
+      <p>May 28–31, 2027 · Savonlinna, Finland</p>
+      <a
+        class="cta"
+        href="https://forms.gle/rUNc4LbPG7ugxM1L9"
+        target="_blank"
+        rel="noopener"
+      >
+        Register Now
+      </a>
     </header>
 
     <main>
       <div class="side-strip left" aria-hidden="true"></div>
       <div class="side-strip right" aria-hidden="true"></div>
       <section>
-        <h1>Welcome to Savonlinna</h1>
-        <div style="max-width: 900px; margin: auto">
-          <video autoplay controls width="100%" preload="metadata">
+        <h1>See you in Savonlinna</h1>
+        <div class="video-wrap">
+          <video
+            autoplay
+            muted
+            playsinline
+            controls
+            width="100%"
+            preload="metadata"
+            poster="public/banner-landscape.jpg"
+          >
             <source src="https://video.rt37.fi/video.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
@@ -222,30 +399,41 @@
         />
         <h2>Program Highlights</h2>
 
-        <h3>Friday, May 28</h3>
-        <ul>
-          <li>Arrival in Savonlinna</li>
-          <li>Accommodation check-in</li>
-          <li>Welcome <i>Get Together Party</i></li>
-        </ul>
-        <h3>Saturday, May 29</h3>
-        <ul>
-          <li>City orienteering adventure</li>
-          <li>Lake-themed activities</li>
-          <li>Black Tie Gala</li>
-        </ul>
-        <h3>Sunday, May 30</h3>
-        <ul>
-          <li>Tabler Olympics at a local sports stadium</li>
-          <li>
-            Evening Sketch Show - <b><i>with a fresh new twist for 2027!</i></b>
-          </li>
-        </ul>
-        <h3>Monday, May 31</h3>
-        <ul>
-          <li>Farewell breakfast</li>
-          <li>Departures</li>
-        </ul>
+        <div class="days">
+          <div class="day">
+            <h3>Friday, May 28</h3>
+            <ul>
+              <li>Arrival in Savonlinna</li>
+              <li>Accommodation check-in</li>
+              <li>Welcome <i>Get Together Party</i></li>
+            </ul>
+          </div>
+          <div class="day">
+            <h3>Saturday, May 29</h3>
+            <ul>
+              <li>City orienteering adventure</li>
+              <li>Lake-themed activities</li>
+              <li>Black Tie Gala</li>
+            </ul>
+          </div>
+          <div class="day">
+            <h3>Sunday, May 30</h3>
+            <ul>
+              <li>Tabler Olympics at a local sports stadium</li>
+              <li>
+                Evening Sketch Show -
+                <b><i>with a fresh new twist for 2027!</i></b>
+              </li>
+            </ul>
+          </div>
+          <div class="day">
+            <h3>Monday, May 31</h3>
+            <ul>
+              <li>Farewell breakfast</li>
+              <li>Departures</li>
+            </ul>
+          </div>
+        </div>
       </section>
       <hr />
       <section>
@@ -260,47 +448,65 @@
         <h2>Getting to Savonlinna</h2>
         <p>When registering, you can choose your preferred travel option:</p>
         <ol>
-          <li>Flight</li>
-          <ul>
-            <li>Fly directly to Savonlinna Airport</li>
-            <li>Transfer to the venue provided</li>
-            <li>You book your ticket <i>(we're happy to help if needed)</i></li>
-          </ul>
-          <li>Shared Bus from Helsinki Airport</li>
-          <ul>
-            <li>Organized by the event team</li>
-            <li>Requires sufficient participants</li>
-            <li>
-              Price confirmed closer to the event. And will be an extra cost to
-              the ticket holder
-            </li>
-          </ul>
-          <li>Train</li>
-          <ul>
-            <li>
-              From Helsinki Airport to Savonlinna city center (~2 transfers on a
-              basic train trip)
-            </li>
-            <li>You book your ticket <i>(we're happy to help if needed)</i></li>
-          </ul>
+          <li>
+            Flight
+            <ul>
+              <li>Fly directly to Savonlinna Airport</li>
+              <li>Transfer to the venue provided</li>
+              <li>You book your ticket <i>(we're happy to help if needed)</i></li>
+            </ul>
+          </li>
+          <li>
+            Shared Bus from Helsinki Airport
+            <ul>
+              <li>Organized by the event team</li>
+              <li>Requires sufficient participants</li>
+              <li>
+                Price will be confirmed closer to the event and is not included
+                in the ticket.
+              </li>
+            </ul>
+          </li>
+          <li>
+            Train
+            <ul>
+              <li>
+                From Helsinki Airport to Savonlinna city center (~2 transfers on
+                a basic train trip)
+              </li>
+              <li>You book your ticket <i>(we're happy to help if needed)</i></li>
+            </ul>
+          </li>
         </ol>
       </section>
       <hr />
       <section>
         <h2>Registration & Pricing</h2>
         <p>Secure your spot early and benefit from special pricing tiers:</p>
-        <h3>Super Early “Worm Catching Bird” - €420</h3>
-        <p class="pricing">
-          <strong>May 22-25, 2026 (Vienna Euromeeting only)</strong>
-          <!-- </p>
-        <p class="pricing"> -->
-          <br />
-          👉 Show proof of payment to our representatives in Vienna to qualify
-        </p>
-        <h3>Early Bird - €450</h3>
-        <p class="pricing"><strong>May 26 - December 31, 2026</strong></p>
-        <h3>Late Blooming Flower - €500</h3>
-        <p class="pricing"><strong>January 1 - March 31, 2027</strong></p>
+        <div class="tiers">
+          <div class="tier closed">
+            <span class="tier-label">Closed</span>
+            <h3>Super Early “Worm Catching Bird”</h3>
+            <p class="price">€420</p>
+            <p class="pricing">
+              <strong>May 22–25, 2026 (Vienna Euromeeting only)</strong>
+              <br />
+              👉 Show proof of payment to our representatives in Vienna to
+              qualify
+            </p>
+          </div>
+          <div class="tier current">
+            <span class="tier-note">Current price</span>
+            <h3>Early Bird</h3>
+            <p class="price">€450</p>
+            <p class="pricing"><strong>May 26 – December 31, 2026</strong></p>
+          </div>
+          <div class="tier">
+            <h3>Late Blooming Flower</h3>
+            <p class="price">€500</p>
+            <p class="pricing"><strong>January 1 – March 31, 2027</strong></p>
+          </div>
+        </div>
       </section>
       <hr />
       <section>
@@ -314,7 +520,7 @@
         />
         <h2>Join Us!</h2>
         <p>
-          Be part of one of the most memorable events of 2027-connect, explore,
+          Be part of one of the most memorable events of 2027 – connect, explore,
           and celebrate in stunning Savonlinna.
         </p>
         <p>
@@ -326,17 +532,21 @@
           class="cta"
           href="https://forms.gle/rUNc4LbPG7ugxM1L9"
           target="_blank"
+          rel="noopener"
         >
           Register Now
         </a>
       </section>
-      <section>
+      <section class="payment-box">
         <h3>Payment information:</h3>
-        <p></p>
+        <!-- TODO: payment reference instructions -->
         <table class="payment">
           <tr>
             <td>IBAN:</td>
-            <td>FI33 5651 1320 2375 47</td>
+            <td>
+              <span class="iban">FI33 5651 1320 2375 47</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </td>
           </tr>
           <tr>
             <td>BIC:</td>
@@ -373,6 +583,17 @@
           img.loading = "lazy";
           strip.appendChild(img);
         }
+      });
+      const copyBtn = document.querySelector(".copy-btn");
+      copyBtn.addEventListener("click", () => {
+        const iban = document.querySelector(".iban").textContent;
+        Promise.resolve()
+          .then(() => navigator.clipboard.writeText(iban.replace(/\s/g, "")))
+          .then(
+            () => (copyBtn.textContent = "Copied!"),
+            () => (copyBtn.textContent = "Copy failed")
+          );
+        setTimeout(() => (copyBtn.textContent = "Copy"), 2000);
       });
     </script>
   </body>
